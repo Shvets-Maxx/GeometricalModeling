@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>Лабораторна робота №7 – Фрактали (L-system). Варіант 15: Сніжинка Коха</title>
+</head>
+<body>
+  <div class="app c-r">
+    <main id="canvas" class="canvas-host"></main>
+
+    <aside class="panel right">
+
+      <h1>L-system: Сніжинка Коха</h1>
+
+      <label for="axiom">Аксіома (axiom)</label>
+      <input id="axiom" class="mono" value="F++F++F" />
+
+      <label for="rules" style="display:block;margin-top:8px">Правила (по одному на рядок, формат F -> ...)</label>
+      <textarea id="rules" class="mono" rows="2">F -> F-F++F-F</textarea>
+
+      <div class="grid g2" style="margin-top:8px">
+        <div><label for="angle">Кут повороту (°)</label><input id="angle" value="60" /></div>
+        <div><label for="heading">Початковий напрямок (°)</label><input id="heading" value="0" /></div>
+      </div>
+
+      <label for="size" style="display:block;margin-top:8px">Довжина сторони початкового трикутника (од.)</label>
+      <input id="size" value="15" />
+
+      <div style="margin-top:8px">Кількість ітерацій: <b id="iterValue">4</b></div>
+      <input type="range" id="iterations" min="0" max="7" step="1" value="4" list="iterTicks" />
+      <datalist id="iterTicks"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option><option value="7"></option></datalist>
+
+      <div class="grid g2">
+        <button id="build" class="primary">Побудувати</button>
+        <button id="defaults">Варіант 15 (за замовч.)</button>
+      </div>
+
+      <div class="checks" style="margin:8px 0">
+        <label><input type="checkbox" id="fillCheck" checked /> Заливка</label>
+        <label><input type="checkbox" id="gridCheck" checked /> Осі та сітка</label>
+        <label><input type="checkbox" id="pivotCheck" checked /> Pivot</label>
+      </div>
+
+      <div id="info" class="info info-box"></div>
+
+      <h2>Анімація побудови</h2>
+      <div class="grid g2">
+        <div><label for="animMaxIter">Макс. ітерація</label><input id="animMaxIter" value="5" /></div>
+        <div><label for="animFrames">Кадрів на ітерацію</label><input id="animFrames" value="40" /></div>
+      </div>
+      <label for="animRotate" style="display:block;margin-top:6px">Поворот за кадр (°)</label>
+      <input id="animRotate" value="1" />
+      <button id="anim">Старт анімації</button>
+
+      <h2>Евклідові перетворення</h2>
+      <div class="grid g2">
+        <div><label for="moveX">Зсув dX</label><input id="moveX" value="2" /></div>
+        <div><label for="moveY">Зсув dY</label><input id="moveY" value="0" /></div>
+      </div>
+      <button id="move">Зсунути</button>
+
+      <div class="grid g2" style="margin-top:8px">
+        <div><label for="pivotX">Pivot X</label><input id="pivotX" value="0" /></div>
+        <div><label for="pivotY">Pivot Y</label><input id="pivotY" value="0" /></div>
+      </div>
+      <div class="grid g2">
+        <button id="setPivot">Встановити pivot</button>
+        <button id="pivotCenter">Pivot = центр фігури</button>
+      </div>
+
+      <label for="rotateAngle" style="display:block;margin-top:8px">Кут обертання (°, + проти год. стрілки)</label>
+      <input id="rotateAngle" value="15" />
+      <button id="rotate">Обернути навколо pivot</button>
+
+      <p class="hint">Клавіші: W/A/S/D – зсув, Q/E – обертання навколо pivot. ПКМ (або Ctrl+клік) – встановити pivot, ЛКМ – панорамування, колесо – масштаб.</p>
+
+      <h2>Вигляд</h2>
+      <label for="scaleValue">Масштаб (px/unit)</label>
+      <input id="scaleValue" value="20" />
+      <button id="setScale">Встановити масштаб</button>
+      <div class="grid g2">
+        <button id="zoomIn">Zoom +</button>
+        <button id="zoomOut">Zoom −</button>
+      </div>
+
+      <div style="margin-top:8px;font-weight:600">Зміщення центру (px)</div>
+      <div class="grid g2">
+        <div><label for="offsetX">Offset X</label><input id="offsetX" value="0" /></div>
+        <div><label for="offsetY">Offset Y</label><input id="offsetY" value="0" /></div>
+      </div>
+      <button id="applyOffset">Застосувати</button>
+      <button id="resetView">Скинути вигляд</button>
+    </aside>
+  </div>
+
+  <footer class="status"><span id="status">Готово</span><span id="scaleStatus"></span></footer>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

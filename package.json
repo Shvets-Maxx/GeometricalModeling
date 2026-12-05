@@ -1,0 +1,16 @@
+{
+  "name": "geometrical-modeling-labs",
+  "private": true,
+  "workspaces": ["Lab1", "Lab2", "Lab3", "Lab4", "Lab5", "Lab6", "Lab7"],
+  "scripts": {
+    "lab1": "npm run dev -w Lab1",
+    "lab2": "npm run dev -w Lab2",
+    "lab3": "npm run dev -w Lab3",
+    "lab4": "npm run dev -w Lab4",
+    "lab5": "npm run dev -w Lab5",
+    "lab6": "npm run dev -w Lab6",
+    "lab7": "npm run dev -w Lab7",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces"
+  }
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>Лабораторна робота №1 – Лінійні перетворення (варіант 15)</title>
+</head>
+<body>
+  <div class="app l-c-r">
+    <aside class="panel left">
+      <h1>Розміри деталі</h1>
+      <p class="hint">Змініть розмір і натисніть Enter або «Перебудувати». Клік по елементу деталі виділяє його розмір.</p>
+      <div id="params"></div>
+      <button id="rebuild" class="primary">Перебудувати</button>
+      <button id="resetParams">Розміри за кресленням</button>
+      <h2>Елементи деталі</h2>
+      <ul id="elements" class="list"></ul>
+    </aside>
+
+    <main id="canvas" class="canvas-host"></main>
+
+    <aside class="panel right">
+      <h1>Перетворення</h1>
+
+      <fieldset>
+        <legend>Опорна точка (ПКМ по полотну)</legend>
+        <div class="row">
+          <label class="cap">X</label><input id="pivotX" class="w70" value="0" />
+          <label class="cap">Y</label><input id="pivotY" class="w70" value="0" />
+          <button id="showPivot" class="grow">Показати</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Евклідові перетворення</legend>
+        <div class="row">
+          <label class="cap">dX</label><input id="moveX" class="w60" value="10" />
+          <label class="cap">dY</label><input id="moveY" class="w60" value="0" />
+          <button id="move" class="grow">Зсув</button>
+        </div>
+        <div class="row">
+          <label class="cap">Кут, °</label><input id="rotateAngle" class="w60" value="30" />
+        </div>
+        <button id="rotate">Обертання навколо опорної точки</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Окремі випадки афінних перетворень</legend>
+        <button id="symmetry">Симетрія відносно опорної точки</button>
+        <div class="row" style="margin-top:6px">
+          <label class="cap">kX</label><input id="scaleKx" class="w50" value="1.5" />
+          <label class="cap">kY</label><input id="scaleKy" class="w50" value="1.5" />
+          <button id="scale" class="grow">Масштабування</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Афінне перетворення деталі</legend>
+        <div class="formula">x' = a·x + b·y + c,  y' = d·x + e·y + f</div>
+        <div class="grid pairs3">
+          <label class="cap">a</label><input id="affA" value="1" />
+          <label class="cap">b</label><input id="affB" value="0.5" />
+          <label class="cap">c</label><input id="affC" value="0" />
+          <label class="cap">d</label><input id="affD" value="0" />
+          <label class="cap">e</label><input id="affE" value="1" />
+          <label class="cap">f</label><input id="affF" value="0" />
+        </div>
+        <button id="affinePart">Застосувати до деталі</button>
+      </fieldset>
+
+      <button id="resetPlacement" style="margin-bottom:10px">Скинути положення деталі</button>
+
+      <h2>Система координат</h2>
+      <div class="radios">
+        <label><input type="radio" name="mode" id="modeEuclid" value="euclid" checked /> Декартова</label>
+        <label><input type="radio" name="mode" id="modeAffine" value="affine" /> Афінна</label>
+        <label><input type="radio" name="mode" id="modeProj" value="proj" /> Проективна</label>
+      </div>
+
+      <fieldset>
+        <legend>Афінна система:  r = r0 + x·rX + y·rY</legend>
+        <div class="grid pairs2">
+          <label class="cap">X0</label><input id="aX0" value="0" />
+          <label class="cap">Y0</label><input id="aY0" value="0" />
+          <label class="cap">Xx</label><input id="aXx" value="1" />
+          <label class="cap">Xy</label><input id="aXy" value="0.3" />
+          <label class="cap">Yx</label><input id="aYx" value="0.4" />
+          <label class="cap">Yy</label><input id="aYy" value="1" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Проективна система (з вагами w)</legend>
+        <div class="grid pairs3">
+          <label class="cap">X0</label><input id="pX0" value="0" />
+          <label class="cap">Y0</label><input id="pY0" value="0" />
+          <label class="cap">w0</label><input id="pW0" value="300" />
+          <label class="cap">Xx</label><input id="pXx" value="300" />
+          <label class="cap">Xy</label><input id="pXy" value="0" />
+          <label class="cap">wx</label><input id="pWx" value="1" />
+          <label class="cap">Yx</label><input id="pYx" value="0" />
+          <label class="cap">Yy</label><input id="pYy" value="300" />
+          <label class="cap">wy</label><input id="pWy" value="1.5" />
+        </div>
+        <div class="hint">x' = (X0·w0 + Xx·wx·x + Yx·wy·y) / (w0 + wx·x + wy·y);  y' = (Y0·w0 + Xy·wx·x + Yy·wy·y) / (w0 + wx·x + wy·y)</div>
+      </fieldset>
+      <button id="applySystem" class="primary">Застосувати систему координат</button>
+
+      <h2>Вигляд</h2>
+      <div class="grid g3">
+        <button id="fit">Вмістити</button>
+        <button id="zoomIn">Zoom +</button>
+        <button id="zoomOut">Zoom −</button>
+      </div>
+      <div class="checks" style="margin-top:8px">
+        <label><input type="checkbox" id="gridCheck" checked /> Сітка та осі</label>
+      </div>
+      <p class="hint">ЛКМ по порожньому місцю / середня кнопка – панорамування, колесо (або два пальці на тачпаді) – масштаб, ПКМ (або Ctrl+клік) – встановити опорну точку.</p>
+    </aside>
+  </div>
+
+  <footer class="status"><span id="status">Готово</span><span id="cursor"></span><span id="scaleText"></span></footer>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

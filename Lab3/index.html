@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>Лабораторна робота №3 – Криволінійні контури. Варіант 15: кубічні криві Безьє, контур №16 «Дельфін»</title>
+</head>
+<body>
+  <div class="app c-r">
+    <main id="canvas" class="canvas-host"></main>
+
+    <aside class="panel right">
+      <h1>Контур «Дельфін»</h1>
+      <p class="hint">15 кубічних кривих Безьє. Перетягуйте точки характеристичних багатокутників лівою кнопкою миші; клік по кривій – вибір сегмента.</p>
+
+      <fieldset>
+        <legend>Відображення</legend>
+        <div class="checks">
+          <label><input type="checkbox" id="polyCheck" checked /> Характеристичні багатокутники</label>
+          <label><input type="checkbox" id="pointsCheck" checked /> Точки</label>
+          <label><input type="checkbox" id="gridCheck" checked /> Сітка</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Вибрана точка</legend>
+        <div id="selInfo">—</div>
+        <div class="row" style="margin-top:4px">
+          <label class="cap">X</label><input id="selX" class="w70" />
+          <label class="cap">Y</label><input id="selY" class="w70" />
+          <button id="setPoint" class="grow">Задати</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Параметри кривих</legend>
+        <div id="segInfo">Сегмент не вибрано</div>
+        <p class="hint">Ваги w1, w2 проміжних точок P1, P2 (раціональна крива Безьє; w = 1 – звичайна кубічна).</p>
+        <div class="row">
+          <label class="cap">w1</label><input id="w1Box" class="w60" value="1" />
+          <label class="cap">w2</label><input id="w2Box" class="w60" value="1" />
+          <button id="setWeights" class="grow">Задати</button>
+        </div>
+        <div class="row">
+          <label class="cap">Точок на сегмент</label><input id="stepsBox" class="w60" value="40" />
+          <button id="setSteps" class="grow">Задати</button>
+        </div>
+        <div class="grid g2">
+          <button id="resetWeights">Ваги всіх = 1</button>
+          <button id="resetContour">Початковий контур</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Анімація (перехід у іншу фігуру)</legend>
+        <div class="row">
+          <label class="cap">Ціль</label>
+          <select id="targetCombo" class="grow"><option value="circle">Коло</option><option value="star">Зірка</option></select>
+          <label class="cap">Кадрів</label><input id="framesBox" class="w50" value="90" />
+        </div>
+        <button id="anim">Старт анімації</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Евклідові перетворення</legend>
+        <div class="row">
+          <label class="cap">dX</label><input id="moveX" class="w50" value="2" />
+          <label class="cap">dY</label><input id="moveY" class="w50" value="0" />
+          <button id="move" class="grow">Зсув</button>
+        </div>
+        <div class="row">
+          <label class="cap">Центр X</label><input id="pivotX" class="w50" value="0" />
+          <label class="cap">Y</label><input id="pivotY" class="w50" value="0" />
+          <label class="cap">Кут°</label><input id="rotAngle" class="w50" value="15" />
+        </div>
+        <div class="grid g2">
+          <button id="rotate">Обертання</button>
+          <button id="pivotCenter">Центр = центр контуру</button>
+        </div>
+        <p class="hint">Клавіші: W/A/S/D – зсув, Q/E – обертання. ПКМ або Ctrl+клік – центр обертання; ПКМ / середня кнопка (перетягування) – панорама, колесо – масштаб.</p>
+      </fieldset>
+
+      <button id="fit">Вмістити у вікно</button>
+    </aside>
+  </div>
+
+  <footer class="status"><span id="status">Готово</span><span id="cursor"></span></footer>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

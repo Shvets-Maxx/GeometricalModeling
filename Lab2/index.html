@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>Лабораторна робота №2 – Чудові криві. Варіант 15: Гіпоциклоїда</title>
+</head>
+<body>
+  <div class="app c-r">
+    <main id="canvas" class="canvas-host"></main>
+
+    <aside class="panel right">
+      <h1>Гіпоциклоїда</h1>
+      <div class="formula">x = (R−r)·cos t + d·cos((R−r)t/r)
+y = (R−r)·sin t − d·sin((R−r)t/r)</div>
+
+      <fieldset>
+        <legend>Параметри кривої</legend>
+        <div class="grid pairs2">
+          <label class="cap">R (нерух.)</label><input id="RBox" value="5" />
+          <label class="cap">r (рухоме)</label><input id="rBox" value="1" />
+          <label class="cap">d (точка)</label><input id="dBox" value="1" />
+          <label class="cap">Оберти (0=авто)</label><input id="turnsBox" value="0" />
+        </div>
+        <div class="checks" style="margin-top:4px">
+          <label><input type="checkbox" id="linkD" checked /> d = r (звичайна гіпоциклоїда)</label>
+        </div>
+        <div class="grid g2">
+          <button id="build" class="primary">Побудувати</button>
+          <button id="defaults">За замовчуванням</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Точка на кривій (або клік / перетягування мишею по кривій)</legend>
+        <div class="row">
+          <label class="cap">t =</label>
+          <input type="range" id="tSlider" class="grow" min="0" max="6.283" step="any" value="0.6" />
+          <input id="tBox" class="w70" value="0.6" />
+        </div>
+        <div id="pointInfo" class="info"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Характеристики</legend>
+        <div id="curveInfo" class="info"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Відображення</legend>
+        <div class="checks">
+          <label><input type="checkbox" id="showTangent" checked /> Дотична</label>
+          <label><input type="checkbox" id="showNormal" checked /> Нормаль</label>
+          <label><input type="checkbox" id="showOsc" checked /> Коло кривини</label>
+          <label><input type="checkbox" id="showFixed" checked /> Нерухоме коло</label>
+          <label><input type="checkbox" id="showSpecial" checked /> Каспи / перегини</label>
+          <label><input type="checkbox" id="showGrid" checked /> Сітка</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Анімація</legend>
+        <select id="animMode">
+          <option value="0">Зміна радіуса r (від min до max і назад)</option>
+          <option value="1">Зміна відстані d (від min до max і назад)</option>
+          <option value="2">Кочення кола (зміна t від 0 до T)</option>
+        </select>
+        <div class="grid pairs3" style="margin-top:4px">
+          <label class="cap">min</label><input id="animMin" value="0.6" />
+          <label class="cap">max</label><input id="animMax" value="2.4" />
+          <label class="cap">крок</label><input id="animStep" value="0.01" />
+        </div>
+        <button id="anim">Старт анімації</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Евклідові перетворення</legend>
+        <div class="row">
+          <label class="cap">dX</label><input id="moveX" class="w50" value="2" />
+          <label class="cap">dY</label><input id="moveY" class="w50" value="1" />
+          <button id="move" class="grow">Зсув</button>
+        </div>
+        <div class="row">
+          <label class="cap">Центр X</label><input id="pivotX" class="w50" value="0" />
+          <label class="cap">Y</label><input id="pivotY" class="w50" value="0" />
+          <label class="cap">Кут°</label><input id="rotAngle" class="w50" value="30" />
+        </div>
+        <div class="grid g2">
+          <button id="rotate">Обертання</button>
+          <button id="resetPlacement">Скинути положення</button>
+        </div>
+        <p class="hint">Клавіші: W/A/S/D – зсув, Q/E – обертання навколо центру. ПКМ (або Ctrl+клік) по полотну – вибрати центр обертання.</p>
+      </fieldset>
+
+      <div class="grid g3">
+        <button id="fit">Вмістити</button>
+        <button id="zoomIn">Zoom +</button>
+        <button id="zoomOut">Zoom −</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="status"><span id="status">Готово</span><span id="cursor"></span></footer>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

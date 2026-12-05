@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>Лабораторна робота №6 – Поверхні. Варіант 15: білінійна порція поверхні в дробово-раціональному вигляді</title>
+</head>
+<body>
+  <div class="app c-r">
+    <main id="views"></main>
+
+    <aside class="panel right">
+      <h1>Раціональна білінійна порція</h1>
+      <div class="formula">r(u,v) = Σ wij·Pij·Bi(u)·Bj(v) / Σ wij·Bi(u)·Bj(v),
+B0(t) = 1 − t,  B1(t) = t,  u, v ∈ [0; 1]</div>
+
+      <fieldset>
+        <legend>Кутові точки та ваги</legend>
+        <div class="grid patch-grid">
+          <span></span><b>x</b><b>y</b><b>z</b><b>w</b>
+          <label class="cap"><b>P00</b></label><input id="P00x" /><input id="P00y" /><input id="P00z" /><input id="W00" />
+          <label class="cap"><b>P10</b></label><input id="P10x" /><input id="P10y" /><input id="P10z" /><input id="W10" />
+          <label class="cap"><b>P01</b></label><input id="P01x" /><input id="P01y" /><input id="P01z" /><input id="W01" />
+          <label class="cap"><b>P11</b></label><input id="P11x" /><input id="P11y" /><input id="P11z" /><input id="W11" />
+        </div>
+        <div class="row" style="margin-top:4px">
+          <label class="cap">UV-сітка: ліній по u</label><input id="nuBox" class="w50" value="12" />
+          <label class="cap">по v</label><input id="nvBox" class="w50" value="12" />
+        </div>
+        <div class="grid g2">
+          <button id="build" class="primary">Побудувати</button>
+          <button id="defaults">За замовчуванням</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Анімація поверхні</legend>
+        <div class="row">
+          <label class="cap">Параметр</label>
+          <select id="animParam" class="grow">
+            <option value="W11">Вага w11</option>
+            <option value="W00">Вага w00</option>
+            <option value="W10">Вага w10</option>
+            <option value="W01">Вага w01</option>
+            <option value="P11z">z точки P11</option>
+            <option value="P00z">z точки P00</option>
+            <option value="P10z">z точки P10</option>
+            <option value="P01z">z точки P01</option>
+          </select>
+        </div>
+        <div class="grid pairs3">
+          <label class="cap">min</label><input id="animMin" value="0.3" />
+          <label class="cap">max</label><input id="animMax" value="5" />
+          <label class="cap">крок</label><input id="animStep" value="0.05" />
+        </div>
+        <button id="anim">Старт анімації</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Евклідові перетворення поверхні</legend>
+        <div class="grid pairs3">
+          <label class="cap">dX</label><input id="moveX" value="20" />
+          <label class="cap">dY</label><input id="moveY" value="0" />
+          <label class="cap">dZ</label><input id="moveZ" value="0" />
+        </div>
+        <button id="move">Зсув</button>
+        <div style="margin-top:6px">Обертання навколо власної осі (центр r(0.5; 0.5)), °</div>
+        <div class="grid pairs3">
+          <label class="cap">X</label><input id="rotX" value="0" />
+          <label class="cap">Y</label><input id="rotY" value="0" />
+          <label class="cap">Z</label><input id="rotZ" value="30" />
+        </div>
+        <div class="grid g2">
+          <button id="rotate">Обертання</button>
+          <button id="resetPlacement">Скинути положення</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Криволінійний контур на поверхні (дельфін, ЛР №3)</legend>
+        <div class="checks">
+          <label><input type="checkbox" id="contourCheck" checked /> Контур</label>
+          <label><input type="checkbox" id="contourPolyCheck" /> Характ. багатокутники</label>
+          <label><input type="checkbox" id="netCheck" checked /> Каркас P00-P10-P11-P01</label>
+        </div>
+        <div style="margin-top:4px">Зсув і обертання контуру відносно UV-сітки:</div>
+        <div class="grid pairs3">
+          <label class="cap">du</label><input id="du" value="0.05" />
+          <label class="cap">dv</label><input id="dv" value="0" />
+          <label class="cap">кут°</label><input id="cAngle" value="15" />
+        </div>
+        <div class="grid g3">
+          <button id="contourMove">Зсув</button>
+          <button id="contourRotate">Обертання</button>
+          <button id="contourReset">Скинути</button>
+        </div>
+        <div class="row" style="margin-top:4px">
+          <label class="cap">Масштаб контуру</label><input id="cScale" class="w50" value="0.8" />
+          <button id="contourScale" class="grow">Масштабувати</button>
+        </div>
+        <div id="contourInfo" class="hint"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Проекціювання (метод ЛР №5: ортографічне)</legend>
+        <div class="radios" style="flex-direction:column;gap:3px">
+          <label><input type="radio" name="viewMode" value="all" checked /> Епюр: три проекції + загальний вигляд</label>
+          <label><input type="radio" name="viewMode" value="z0" /> Лише проекція на z = 0</label>
+          <label><input type="radio" name="viewMode" value="y0" /> Лише проекція на y = 0</label>
+          <label><input type="radio" name="viewMode" value="x0" /> Лише проекція на x = 0</label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="overviewCheck" checked /> Показувати загальний вигляд (допоміжний)</label>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <label class="cap">Загальний вигляд: азимут</label><input id="yawBox" class="w50" value="135" />
+          <label class="cap">нахил</label><input id="pitchBox" class="w50" value="25" />
+          <button id="overviewOk">OK</button>
+        </div>
+        <button id="fit">Вмістити всі види</button>
+      </fieldset>
+    </aside>
+  </div>
+
+  <footer class="status"><span id="status">Готово</span></footer>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
